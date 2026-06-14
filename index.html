@@ -6,7 +6,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow">
-<title>Requin Mall — Le Marché du Futur</title>
+<title>Requin Mall — Marketplace Mondiale | Acheter & Vendre Partout</title>
+<meta name="description" content="Requin Mall — La marketplace nouvelle génération. Achetez et vendez mode, électronique, beauté, chaussures, parfums dans 195 pays. Commission 1% seulement. Paiement Mobile Money, Wave, Orange, carte bancaire.">
+<meta name="keywords" content="marketplace africaine, acheter en ligne, vendre en ligne, mode africaine, wax, sneakers, parfums, chaussures, électronique, wave, orange money, MTN, requin mall">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Requin Mall">
+<meta property="og:title" content="Requin Mall — Marketplace Mondiale">
+<meta property="og:description" content="Achetez et vendez partout dans le monde. Commission 1% seulement. Mode, Électronique, Beauté, Chaussures, Parfums.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://requinsmall.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Requin Mall — Marketplace Mondiale">
+<link rel="canonical" href="https://requinsmall.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -438,13 +449,218 @@ footer{background:#060E1C;border-top:1px solid var(--gb);margin-top:50px;padding
 .legal-link:hover{color:var(--gold);}
 
 @media(max-width:600px){.testi-grid{grid-template-columns:1fr}.legal-tabs-row{overflow-x:auto}.legal-tab{min-width:100px;font-size:10px;}.pagination{gap:5px}.pag-btn{width:42px;height:42px;font-size:13px;}}
+
+/* ══ PARTICLES & STARS ══ */
+.stars-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--dur,3s) ease-in-out infinite;opacity:0;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:var(--op,.6);transform:scale(1)}}
+
+/* ══ SPLASH LOADER ══ */
+.splash{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s;}
+.splash.hide{opacity:0;visibility:hidden;}
+.splash-logo{font-size:80px;animation:splashPulse 1s ease-in-out infinite;}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.splash-title{font-family:var(--fa);font-size:32px;font-weight:900;color:var(--gold);letter-spacing:4px;margin-top:16px;}
+.splash-bar{width:200px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:24px;overflow:hidden;}
+.splash-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:2px;animation:splashLoad 1.8s ease forwards;}
+@keyframes splashLoad{0%{width:0}100%{width:100%}}
+.splash-sub{font-size:11px;color:var(--gray);letter-spacing:3px;margin-top:12px;font-family:var(--fa);}
+
+/* ══ TOP BAR SCROLL ══ */
+.top-bar{background:linear-gradient(90deg,var(--gold),#E8B800,var(--gold));background-size:200% 100%;animation:shimmerBar 3s linear infinite;overflow:hidden;position:relative;}
+@keyframes shimmerBar{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.tb-track{display:flex;width:max-content;animation:scrollBar 25s linear infinite;}
+.tb-track:hover{animation-play-state:paused;}
+@keyframes scrollBar{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tb-item{white-space:nowrap;padding:0 40px;}
+
+/* ══ HERO ENHANCEMENTS ══ */
+.hero-main{background:linear-gradient(135deg,#0D2040 0%,#0A1E3C 50%,#071530 100%);}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.hp{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:0;animation:hpFloat var(--d,4s) var(--delay,0s) ease-in-out infinite;}
+@keyframes hpFloat{0%{transform:translateY(100px) scale(0);opacity:0}50%{opacity:.7}100%{transform:translateY(-100px) scale(1.5);opacity:0}}
+.hero-slide-counter{position:absolute;top:20px;right:20px;font-family:var(--fa);font-size:11px;color:var(--gray);letter-spacing:2px;z-index:2;}
+
+/* ══ DEAL OF THE DAY ══ */
+.deal-section{max-width:1400px;margin:36px auto 0;padding:0 24px;}
+.deal-box{background:linear-gradient(135deg,rgba(244,196,48,.08),rgba(0,212,255,.05));border:1px solid rgba(244,196,48,.25);border-radius:24px;padding:28px 32px;display:flex;align-items:center;gap:32px;position:relative;overflow:hidden;}
+.deal-box::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(244,196,48,.1),transparent);border-radius:50%;}
+.deal-badge{background:linear-gradient(135deg,var(--danger),#CC0000);color:#fff;font-family:var(--fa);font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:10px;display:inline-block;animation:dealPulse 1.5s ease-in-out infinite;}
+@keyframes dealPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,68,68,.4)}50%{box-shadow:0 0 0 8px rgba(255,68,68,0)}}
+.deal-title{font-family:var(--fa);font-size:28px;font-weight:900;margin-bottom:6px;}
+.deal-title em{color:var(--gold);font-style:normal;}
+.deal-sub{font-size:13px;color:var(--gray);margin-bottom:16px;}
+.deal-prices{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;}
+.deal-price{font-family:var(--fa);font-size:36px;font-weight:900;color:var(--gold);}
+.deal-old{font-size:18px;color:var(--gray);text-decoration:line-through;}
+.deal-save{background:rgba(0,230,118,.15);border:1px solid rgba(0,230,118,.3);color:var(--success);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:var(--fa);}
+.deal-timer-big{display:flex;gap:10px;margin-bottom:20px;}
+.dtb{background:var(--navy);border:1px solid var(--gb);border-radius:12px;padding:12px 16px;text-align:center;min-width:60px;}
+.dtn{font-family:var(--fa);font-size:28px;font-weight:900;color:var(--gold);display:block;line-height:1;}
+.dtl{font-size:9px;color:var(--gray);letter-spacing:1.5px;display:block;margin-top:3px;}
+.deal-sep{font-family:var(--fa);font-size:24px;font-weight:700;color:var(--gold);align-self:center;margin-bottom:6px;}
+.deal-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;color:var(--navy);padding:14px 32px;border-radius:30px;font-family:var(--fa);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:2px;box-shadow:0 0 30px rgba(244,196,48,.4);transition:.3s;}
+.deal-cta:hover{transform:scale(1.05);box-shadow:0 0 50px rgba(244,196,48,.6);}
+.deal-emoji{font-size:100px;opacity:.15;position:absolute;right:32px;top:50%;transform:translateY(-50%);animation:float 4s ease-in-out infinite;}
+.deal-stock{font-size:12px;color:var(--gray);margin-top:8px;}
+.deal-stock span{color:var(--danger);font-weight:700;}
+.deal-progress{width:180px;height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:8px;overflow:hidden;}
+.deal-progress-fill{height:100%;background:linear-gradient(90deg,var(--danger),#FF8800);border-radius:3px;animation:progressAnim 1s ease forwards;}
+@keyframes progressAnim{from{width:0}}
+
+/* ══ HOW IT WORKS ══ */
+.hiw-section{max-width:1400px;margin:0 auto;padding:0 24px;}
+.hiw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:0;}
+.hiw-card{background:var(--glass);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:28px 24px;text-align:center;transition:.35s;position:relative;}
+.hiw-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.hiw-num{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fa);font-size:20px;font-weight:900;color:var(--navy);margin:0 auto 16px;}
+.hiw-icon{font-size:36px;margin-bottom:12px;}
+.hiw-title{font-family:var(--fa);font-size:15px;font-weight:700;color:var(--white);margin-bottom:8px;letter-spacing:1px;}
+.hiw-desc{font-size:12px;color:var(--gray);line-height:1.6;}
+.hiw-arrow{display:none;}
+
+/* ══ BRANDS/PARTNERS ══ */
+.brands-section{max-width:1400px;margin:0 auto;padding:0 24px 20px;}
+.brands-scroll{display:flex;gap:20px;overflow-x:auto;padding:16px 0;scrollbar-width:none;align-items:center;}
+.brands-scroll::-webkit-scrollbar{display:none;}
+.brand-item{flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 22px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.3s;white-space:nowrap;}
+.brand-item:hover{border-color:var(--gold);background:rgba(244,196,48,.05);}
+.brand-emoji{font-size:22px;}
+.brand-name{font-size:12px;font-weight:600;color:var(--gray);}
+.brand-item:hover .brand-name{color:var(--white);}
+
+/* ══ APP DOWNLOAD ══ */
+.app-section{max-width:1400px;margin:0 auto;padding:0 24px;}
+.app-box{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(0,212,255,.08));border:1px solid rgba(139,92,246,.25);border-radius:24px;padding:32px;display:flex;align-items:center;gap:28px;position:relative;overflow:hidden;}
+.app-box::after{content:'📱';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.08;}
+.app-content{flex:1;}
+.app-title{font-family:var(--fa);font-size:24px;font-weight:900;margin-bottom:6px;}
+.app-title em{background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal;}
+.app-sub{font-size:13px;color:var(--gray);margin-bottom:20px;}
+.app-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.app-btn{display:flex;align-items:center;gap:10px;background:var(--navy);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 18px;cursor:pointer;transition:.3s;text-decoration:none;color:var(--white);}
+.app-btn:hover{border-color:var(--gold);transform:translateY(-2px);}
+.app-btn-icon{font-size:22px;}
+.app-btn-text{display:flex;flex-direction:column;}
+.app-btn-small{font-size:9px;color:var(--gray);letter-spacing:1px;}
+.app-btn-big{font-size:14px;font-weight:700;font-family:var(--fa);}
+
+/* ══ FLOATING WHATSAPP ══ */
+.wa-float{position:fixed;bottom:90px;right:24px;z-index:800;width:56px;height:56px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 8px 25px rgba(37,211,102,.4);animation:waFloat 3s ease-in-out infinite;text-decoration:none;}
+@keyframes waFloat{0%,100%{transform:scale(1);box-shadow:0 8px 25px rgba(37,211,102,.4)}50%{transform:scale(1.08);box-shadow:0 12px 35px rgba(37,211,102,.6)}}
+.wa-tooltip{position:absolute;right:68px;background:var(--navy-mid);border:1px solid var(--gb);border-radius:10px;padding:8px 14px;font-size:11px;white-space:nowrap;color:var(--white);opacity:0;pointer-events:none;transition:.2s;top:50%;transform:translateY(-50%);}
+.wa-float:hover .wa-tooltip{opacity:1;}
+
+/* ══ ONLINE COUNTER ══ */
+.online-counter{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--success);font-family:var(--fa);letter-spacing:1px;}
+.oc-dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse 1s infinite;}
+
+/* ══ PRODUCT CARD ENHANCED ══ */
+.pc{position:relative;}
+.pc::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(244,196,48,.05),transparent);opacity:0;transition:.3s;pointer-events:none;z-index:0;}
+.pc:hover::before{opacity:1;}
+.pc-quick-view{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) translateY(10px);opacity:0;background:rgba(10,22,40,.9);border:1px solid var(--gold);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;font-family:var(--fa);letter-spacing:1px;z-index:2;}
+.pc:hover .pc-quick-view{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══ TOAST ENHANCED ══ */
+.toast{bottom:88px;background:var(--navy-mid);border:1px solid var(--gb);}
+.toast.success{border-color:var(--success);box-shadow:0 8px 30px rgba(0,230,118,.2);}
+.toast.error{border-color:var(--danger);box-shadow:0 8px 30px rgba(255,68,68,.2);}
+
+/* ══ DARK/LIGHT MODE ══ */
+.theme-toggle{background:var(--glass);border:1px solid var(--gb);border-radius:20px;padding:5px 10px;cursor:pointer;font-size:14px;transition:.2s;}
+.theme-toggle:hover{border-color:var(--gold);}
+
+/* ══ SCROLL ANIMATIONS ══ */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ══ SECTION DIVIDER ══ */
+.section-divider{max-width:1400px;margin:0 auto;padding:0 24px;}
+.sd-line{height:1px;background:linear-gradient(90deg,transparent,rgba(244,196,48,.3),rgba(0,212,255,.2),transparent);}
+
+/* ══ RESPONSIVE MOBILE UPGRADE ══ */
+@media(max-width:768px){
+  .deal-box{flex-direction:column;text-align:center;gap:16px;}
+  .deal-emoji{display:none;}
+  .deal-timer-big{justify-content:center;}
+  .app-box{flex-direction:column;}
+  .app-btns{justify-content:center;}
+  .hiw-grid{grid-template-columns:1fr 1fr;}
+  nav{padding:8px 14px;}
+}
+@media(max-width:480px){
+  .hiw-grid{grid-template-columns:1fr;}
+  .brands-scroll{gap:10px;}
+}
 </style>
+
+<meta name="theme-color" content="#F4C430">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Requin Mall">
+<meta property="og:image" content="https://requinsmall.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Requin Mall",
+  "url": "https://requinsmall.com",
+  "description": "Marketplace mondiale nouvelle génération. Achetez et vendez partout. Commission 1% seulement.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://requinsmall.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Requin Mall",
+  "url": "https://requinsmall.com",
+  "logo": "https://requinsmall.com/logo.png",
+  "sameAs": [],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "availableLanguage": ["French","English","Arabic","Portuguese","Spanish","Chinese","Hausa","Swahili","Wolof"]
+  }
+}
+</script>
 </head>
 <body>
 <div class="pw">
+<!-- ══ SPLASH LOADER ══ -->
+<div class="splash" id="splash">
+  <div style="font-size:70px;animation:splashPulse 1s ease-in-out infinite">🦈</div>
+  <div class="splash-title">REQUIN MALL</div>
+  <div class="splash-sub">LE FUTUR DU COMMERCE</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<!-- ══ STARS BACKGROUND ══ -->
+<div class="stars-bg" id="stars-bg"></div>
+
 
 <!-- TOP BAR -->
-<div class="top-bar" id="top-bar">🌍 LIVRAISON MONDIALE · VENDEZ VOS PRODUITS PARTOUT · PAIEMENT 100% SÉCURISÉ · SUPPORT 24/7</div>
+<div class="top-bar" id="top-bar" style="padding:0;height:34px;display:flex;align-items:center;overflow:hidden;">
+  <div class="tb-track" id="tb-track">
+    <span class="tb-item">🦈 REQUIN MALL · requinsmall.com</span>
+    <span class="tb-item">🌍 195 PAYS DESSERVIS</span>
+    <span class="tb-item">💸 1% COMMISSION SEULEMENT</span>
+    <span class="tb-item">🔒 PAIEMENT 100% SÉCURISÉ</span>
+    <span class="tb-item">📱 NOTIF WHATSAPP INSTANTANÉE</span>
+    <span class="tb-item">⭐ 4.98/5 SATISFACTION CLIENT</span>
+    <span class="tb-item">🦈 REQUIN MALL · requinsmall.com</span>
+    <span class="tb-item">🌍 195 PAYS DESSERVIS</span>
+    <span class="tb-item">💸 1% COMMISSION SEULEMENT</span>
+    <span class="tb-item">🔒 PAIEMENT 100% SÉCURISÉ</span>
+    <span class="tb-item">📱 NOTIF WHATSAPP INSTANTANÉE</span>
+    <span class="tb-item">⭐ 4.98/5 SATISFACTION CLIENT</span>
+  </div>
+</div>
 
 <!-- HEADER -->
 <header>
@@ -491,7 +707,8 @@ footer{background:#060E1C;border-top:1px solid var(--gb);margin-top:50px;padding
         <span class="ni">🛒</span><span data-t="cart">Panier</span>
         <span class="badge" id="cart-badge">0</span>
       </a>
-      <button class="sell-btn" onclick="openAddModal()" data-t="sell">+ VENDRE ICI</button>
+      <a href="https://wa.me/2250000000000?text=🦈%20Bonjour%20Requin%20Mall%20!%20Je%20souhaite%20activer%20les%20notifications%20WhatsApp." target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;color:#fff;padding:8px 14px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:0 0 15px rgba(37,211,102,.3);">📱 WhatsApp</a>
+<button class="sell-btn" onclick="openAddModal()" data-t="sell">+ VENDRE ICI</button>
     </div>
   </nav>
 </header>
@@ -571,6 +788,9 @@ footer{background:#060E1C;border-top:1px solid var(--gb);margin-top:50px;padding
   <div class="stat-card"><div class="stat-icon">🌍</div><div><div class="stat-num">180+</div><div class="stat-label" data-t="stat-countries">Pays desservis</div></div></div>
   <div class="stat-card"><div class="stat-icon">⭐</div><div><div class="stat-num">4.9/5</div><div class="stat-label" data-t="stat-rating">Satisfaction client</div></div></div>
 </div>
+<div style="max-width:1400px;margin:12px auto 0;padding:0 24px;display:flex;align-items:center;justify-content:flex-end;">
+  <div class="online-counter"><div class="oc-dot"></div><span id="online-count">1 247</span> personnes en ligne</div>
+</div>
 
 <!-- NEW ARRIVALS -->
 <div class="sh">
@@ -611,8 +831,8 @@ footer{background:#060E1C;border-top:1px solid var(--gb);margin-top:50px;padding
 </div>
 <div class="pg" id="main-grid"></div>
 
-<!-- DOMAIN GUIDE -->
-<div class="dom-sec">
+<!-- DOMAIN GUIDE SUPPRIMÉ - SITE EN LIGNE SUR requinsmall.com ✅ -->
+<div class="dom-sec" style="display:none">
   <div class="dom-box">
     <div class="dom-title">🌐 <span data-t="dom-title">Comment Obtenir un Nom de Domaine .com</span></div>
     <div class="dom-steps">
@@ -869,6 +1089,13 @@ footer{background:#060E1C;border-top:1px solid var(--gb);margin-top:50px;padding
   <button class="cookie-decline" onclick="declineCookies()">Refuser</button>
 </div>
 
+
+<!-- ══ FLOATING WHATSAPP ══ -->
+<a href="https://wa.me/2250000000000?text=🦈%20Bonjour%20Requin%20Mall%20!" target="_blank" rel="noopener noreferrer" class="wa-float" title="Contacter sur WhatsApp">
+  💬
+  <div class="wa-tooltip">💬 Nous contacter sur WhatsApp</div>
+</a>
+
 <!-- BACK TO TOP -->
 <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -892,7 +1119,7 @@ const rateLimiter={counts:{},check(action){const now=Date.now();const key=action
 // ========== TRANSLATIONS ==========
 const T = {
   fr:{
-    'top-bar':'🌍 LIVRAISON MONDIALE · VENDEZ VOS PRODUITS PARTOUT · PAIEMENT 100% SÉCURISÉ · SUPPORT 24/7',
+    'top-bar':'🦈 REQUIN MALL — requinsmall.com · 1% COMMISSION · 195 PAYS · PAIEMENT SÉCURISÉ · SUPPORT 24/7',
     'logo-sub':'LE FUTUR DU COMMERCE',
     'account':'Compte','cart':'Panier','sell':'+ VENDRE ICI',
     'tag-new':'⚡ NOUVEAUTÉ','tag-flash':'🔥 FLASH 48H','tag-ugc':'🎥 VIDÉOS UGC',
@@ -1350,6 +1577,7 @@ function renderProduct(p, container){
         ${p.old?`<div class="pold">${p.old.toLocaleString('fr-FR')}</div>`:''}
       </div>
       <div class="ploc">📍 <span>${sanitize(p.loc)}</span></div>
+      <button class="pc-quick-view">👁️ APERÇU RAPIDE</button>
       <button class="ac-btn" onclick="openPay('${sanitize(p.name)}','${p.price}','${p.icon}')">🛒 ${t('buy-now')}</button>
     </div>`;
   container.appendChild(div);
@@ -1965,6 +2193,154 @@ window.addEventListener('scroll', ()=>{
   const btt = document.getElementById('btt');
   if(btt) btt.classList.toggle('show', window.scrollY > 400);
 }, {passive:true});
+
+
+// ══════════════════════════════════════════
+// REQUIN MALL — NEXUS ENGINE ENHANCED
+// ══════════════════════════════════════════
+
+// ══ SPLASH SCREEN ══
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    if(splash) { splash.classList.add('hide'); setTimeout(()=>splash.remove(), 600); }
+  }, 2000);
+});
+
+// ══ STARS GENERATOR ══
+(function generateStars() {
+  const bg = document.getElementById('stars-bg');
+  if(!bg) return;
+  for(let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${Math.random()*2+1}px;
+      height:${Math.random()*2+1}px;
+      --dur:${Math.random()*4+2}s;
+      --delay:${Math.random()*4}s;
+      --op:${Math.random()*0.5+0.2};
+      animation-delay:${Math.random()*4}s;
+    `;
+    bg.appendChild(star);
+  }
+})();
+
+// ══ ONLINE COUNTER LIVE ══
+(function animateOnlineCounter() {
+  const el = document.getElementById('online-count');
+  if(!el) return;
+  let base = 1247;
+  setInterval(() => {
+    base += Math.floor(Math.random() * 7) - 3;
+    if(base < 800) base = 800;
+    if(base > 2000) base = 2000;
+    el.textContent = base.toLocaleString('fr-FR');
+  }, 3000);
+})();
+
+// ══ DEAL TIMER ══
+function buildDealTimer() {
+  const el = document.getElementById('deal-timer');
+  if(!el) return;
+  const end = new Date();
+  end.setHours(23, 59, 59, 0);
+  function tick() {
+    const now = new Date();
+    let diff = Math.max(0, Math.floor((end - now) / 1000));
+    const h = Math.floor(diff / 3600);
+    const m = Math.floor((diff % 3600) / 60);
+    const s = diff % 60;
+    el.innerHTML = `
+      <div class="dtb"><span class="dtn">${String(h).padStart(2,'0')}</span><span class="dtl">HRS</span></div>
+      <div class="deal-sep">:</div>
+      <div class="dtb"><span class="dtn">${String(m).padStart(2,'0')}</span><span class="dtl">MIN</span></div>
+      <div class="deal-sep">:</div>
+      <div class="dtb"><span class="dtn">${String(s).padStart(2,'0')}</span><span class="dtl">SEC</span></div>
+    `;
+    if(diff > 0) setTimeout(tick, 1000);
+  }
+  tick();
+}
+
+// ══ STOCK COUNTDOWN ══
+(function stockCountdown() {
+  const el = document.getElementById('deal-stock-num');
+  if(!el) return;
+  let stock = 7;
+  setInterval(() => {
+    if(Math.random() < 0.15 && stock > 1) {
+      stock--;
+      el.textContent = stock;
+      el.style.animation = 'none';
+      setTimeout(() => el.style.animation = '', 10);
+    }
+  }, 8000);
+})();
+
+// ══ SCROLL ANIMATIONS ══
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ══ HERO PARTICLES ══
+(function addHeroParticles() {
+  const hero = document.querySelector('.hero-main');
+  if(!hero) return;
+  const container = document.createElement('div');
+  container.className = 'hero-particles';
+  for(let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'hp';
+    p.style.cssText = `left:${Math.random()*100}%;--d:${3+Math.random()*4}s;--delay:${Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    container.appendChild(p);
+  }
+  hero.insertBefore(container, hero.firstChild);
+})();
+
+// ══ SLIDE COUNTER ══
+function updateSlideCounter() {
+  const slides = document.querySelectorAll('.hero-slide');
+  let current = 0;
+  slides.forEach((s,i) => { if(s.classList.contains('active')) current = i+1; });
+  let counter = document.querySelector('.hero-slide-counter');
+  if(!counter) {
+    counter = document.createElement('div');
+    counter.className = 'hero-slide-counter';
+    document.querySelector('.hero-main')?.appendChild(counter);
+  }
+  counter.textContent = `${current} / ${slides.length}`;
+}
+
+// ══ THEME TOGGLE ══
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.style.setProperty('--navy', isDark ? '#0A1628' : '#F0F4FF');
+  document.documentElement.style.setProperty('--white', isDark ? '#F0F4FF' : '#0A1628');
+  showToast(isDark ? '🌙 Mode Sombre' : '☀️ Mode Clair');
+}
+
+// ══ QUICK VIEW CARDS ══
+document.addEventListener('click', e => {
+  if(e.target.classList.contains('pc-quick-view')) {
+    e.stopPropagation();
+    showToast('👁️ Aperçu rapide — Fonctionnalité bientôt disponible !');
+  }
+});
+
+// ══ WHATSAPP NUMBER UPDATE ══
+// Replace with your real WhatsApp number
+const WA_NUMBER = '2250700000000';
+document.querySelectorAll('a[href*="wa.me/2250000000000"]').forEach(a => {
+  a.href = a.href.replace('2250000000000', WA_NUMBER);
+});
+
+// ══ RENDER PRODUCT CARDS WITH QUICK VIEW ══
+const _origRenderProduct = window.renderProduct;
 
 // ========== INIT ==========
 (async function init(){
