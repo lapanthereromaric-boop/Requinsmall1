@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Requinmall - Boutique Officielle</title>
+    <title>Requinmall - Boutique Privée Internationale</title>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
     <style>
         :root {
@@ -12,239 +12,286 @@
             --gold: #d4af37;
             --text: #e2e8f0;
             --whatsapp: #25D366;
-            --badge: #ff5500;
+            --card-bg: #172a45;
+            --border: #233554;
         }
         body {
             font-family: 'Segoe UI', sans-serif;
             background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
             color: var(--text);
             margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 0;
         }
-        .container {
-            width: 100%;
-            max-width: 900px;
+        header {
             background: rgba(10, 25, 47, 0.9);
-            border: 2px solid var(--accent);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 0 25px rgba(0, 210, 255, 0.2);
-            box-sizing: border-box;
-            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            sticky: top;
+            backdrop-filter: blur(10px);
         }
-        h1, h2 {
-            color: white;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 0;
+        .header-logo { font-size: 24px; font-weight: bold; color: white; letter-spacing: 2px; }
+        .cart-icon { position: relative; cursor: pointer; color: var(--accent); }
+        .cart-count {
+            position: absolute; top: -8px; right: -8px; background: red;
+            color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%;
+        }
+        .main-layout {
+            max-width: 1200px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 320px 1fr; gap: 30px;
+        }
+        @media (max-width: 900px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+        .admin-panel {
+            background: rgba(10, 25, 47, 0.8); border: 1px solid var(--accent);
+            border-radius: 12px; padding: 20px; height: fit-content;
         }
         .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 6px; color: var(--accent); font-weight: 600; font-size: 14px; }
+        label { display: block; margin-bottom: 6px; color: var(--accent); font-weight: 600; font-size: 13px; }
         input, select {
-            width: 100%; padding: 12px; background: #172a45; border: 1px solid #233554;
-            border-radius: 8px; color: white; box-sizing: border-box;
+            width: 100%; padding: 10px; background: #0a192f; border: 1px solid var(--border);
+            border-radius: 6px; color: white; box-sizing: border-box;
+        }
+        .file-upload-zone {
+            border: 2px dashed var(--gold); padding: 15px; text-align: center;
+            border-radius: 6px; background: rgba(212, 175, 55, 0.05); cursor: pointer;
         }
         .btn-submit {
             background: linear-gradient(135deg, var(--accent) 0%, #008ca8 100%);
-            color: white; border: none; padding: 14px; font-size: 16px;
-            font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%;
-            text-transform: uppercase; box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+            color: white; border: none; padding: 12px; font-weight: bold;
+            border-radius: 6px; cursor: pointer; width: 100%; text-transform: uppercase;
         }
         
-        /* Vitrine Ultra-Responsive */
-        .showcase {
-            width: 100%; max-width: 900px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
+        /* Vitrine de Produits */
+        .showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
         .product-card {
-            background: #172a45; border: 1px solid #233554; border-radius: 12px;
-            padding: 20px; position: relative; overflow: hidden;
-            display: flex; flex-direction: column; justify-content: space-between;
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between;
         }
         .badge-new {
-            position: absolute; top: 12px; left: 12px;
-            background: linear-gradient(135deg, #ff0055, var(--badge));
-            color: white; padding: 4px 10px; font-size: 11px;
-            font-weight: bold; border-radius: 20px; text-transform: uppercase;
-            z-index: 10;
+            position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #ff0055, #ff5500);
+            color: white; padding: 3px 8px; font-size: 10px; font-weight: bold; border-radius: 20px; z-index: 5;
         }
-        .media-placeholder {
-            width: 100%; height: 160px; background: #0a192f;
-            border-radius: 8px; display: flex; align-items: center;
-            justify-content: center; color: #4c5b75; margin-bottom: 15px;
-            border: 1px dashed var(--accent);
+        .media-container {
+            width: 100%; height: 180px; background: #0a192f; border-radius: 8px;
+            margin-bottom: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
         }
-        .product-title { color: white; font-size: 18px; margin: 5px 0; font-weight: bold; }
-        .product-price { color: var(--gold); font-size: 20px; font-weight: bold; margin-bottom: 5px; }
-        
-        .cod-mention {
-            font-size: 12px;
-            color: #00ffa3;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            margin-bottom: 15px;
+        .media-container img, .media-container video { width: 100%; height: 100%; object-fit: cover; }
+        .product-title { color: white; font-size: 16px; font-weight: bold; margin: 5px 0; }
+        .stars { color: var(--gold); font-size: 12px; margin-bottom: 5px; }
+        .product-price { color: var(--gold); font-size: 18px; font-weight: bold; }
+        .stock-status { font-size: 11px; color: #00ffa3; margin-bottom: 15px; }
+        .btn-buy {
+            background: #233554; color: white; border: 1px solid var(--accent);
+            padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%;
+            transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
         }
+        .btn-buy:hover { background: var(--accent); color: var(--primary); }
 
-        /* Formulaire de livraison */
-        .delivery-inputs {
-            background: rgba(10, 25, 47, 0.5);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border: 1px solid #233554;
+        /* Fenêtre Surgissante Sécurisée (Modal) */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.85); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center; z-index: 100;
+            opacity: 0; pointer-events: none; transition: 0.3s;
         }
-        .delivery-inputs input {
-            padding: 8px;
-            font-size: 13px;
-            margin-bottom: 8px;
-            background: #0a192f;
-            border: 1px solid #233554;
-            border-radius: 4px;
-            color: white;
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: var(--card-bg); border: 2px solid var(--accent);
+            border-radius: 16px; padding: 25px; width: 90%; max-width: 450px; position: relative;
         }
-        
-        .btn-whatsapp {
-            background: var(--whatsapp); color: white; border: none;
-            padding: 12px; border-radius: 8px; font-weight: bold;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            cursor: pointer; text-decoration: none; font-size: 14px; width: 100%;
-            text-transform: uppercase;
+        .close-modal { position: absolute; top: 15px; right: 15px; cursor: pointer; color: var(--text); }
+        .btn-whatsapp-final {
+            background: var(--whatsapp); color: white; border: none; padding: 12px;
+            border-radius: 6px; font-weight: bold; width: 100%; cursor: pointer;
+            text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 15px;
         }
-        .btn-whatsapp:hover { background: #20ba5a; }
     </style>
 </head>
 <body>
 
-<!-- PANNEL DE CONFIGURATION DES PRODUITS -->
-<div class="container">
-    <h1>REQUINMALL - Ajouter un Produit</h1>
-    <form id="productForm">
-        <div class="form-group">
-            <label for="pName">Nom du Produit</label>
-            <input type="text" id="pName" placeholder="Ex: Parfum Haute Séduction 24h" required>
-        </div>
-        <div class="form-group">
-            <label for="pPrice">Prix (Ex: 25 000 FCFA)</label>
-            <input type="text" id="pPrice" placeholder="Ex: 25 000 FCFA" required>
-        </div>
-        <div class="form-group">
-            <label for="pType">Type de Média Principal</label>
-            <select id="pType">
-                <option value="image">📸 Image HD</option>
-                <option value="video">📹 Vidéo UGC (Avis client / Influenceur)</option>
-            </select>
-        </div>
-        <button type="submit" class="btn-submit">Mettre en ligne immédiatement</button>
-    </form>
+<header>
+    <div class="header-logo">⚡ REQUINMALL</div>
+    <div class="cart-icon">
+        <i data-lucide="shopping-bag"></i>
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+</header>
+
+<div class="main-layout">
+    <!-- ESPACE AJOUT PRODUIT -->
+    <div class="admin-panel">
+        <h3 style="color: white; margin-top: 0;">Ajouter un Produit</h3>
+        <form id="productForm">
+            <div class="form-group">
+                <label>Nom du Produit</label>
+                <input type="text" id="pName" placeholder="Ex: Parfum Séduction 24h" required>
+            </div>
+            <div class="form-group">
+                <label>Prix (Ex: 35 000 FCFA)</label>
+                <input type="text" id="pPrice" placeholder="Ex: 35 000 FCFA" required>
+            </div>
+            <div class="form-group">
+                <label>Fichier Média (Image ou Vidéo UGC)</label>
+                <div class="file-upload-zone" onclick="document.getElementById('pFile').click()">
+                    <i data-lucide="upload-cloud" style="color: var(--gold);"></i>
+                    <p id="fileStatus" style="font-size: 12px; margin: 5px 0;">Cliquez pour chercher dans votre appareil</p>
+                    <input type="file" id="pFile" accept="image/*,video/*" style="display:none;" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Mettre en Vitrine</button>
+        </form>
+    </div>
+
+    <!-- VITRINE COMMERCIALE -->
+    <div>
+        <h2 style="margin-top: 0;">Le Catalogue International</h2>
+        <div class="showcase" id="productShowcase"></div>
+    </div>
 </div>
 
-<!-- VITRINE EN LIGNE -->
-<h2 style="width: 100%; max-width: 900px; text-align: left;">Vitrine Requinmall</h2>
-<div class="showcase" id="productShowcase"></div>
+<!-- LE FORMULAIRE WHATSAPP MASQUÉ (MODAL SURGISSANT) -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <i data-lucide="x" class="close-modal" onclick="closeCheckout()"></i>
+        <h3 style="color: white; margin-top: 0; text-transform: uppercase; color: var(--accent);">Finaliser la Commande</h3>
+        <p style="font-size: 13px; color: #8892b0; margin-bottom: 20px;">💵 Mode de règlement choisi : **Paiement Cash à la Livraison**</p>
+        
+        <div class="form-group">
+            <label>Votre Nom & Prénom</label>
+            <input type="text" id="cName" placeholder="Ex: Jean Marc" required>
+        </div>
+        <div class="form-group">
+            <label>Votre Numéro de Téléphone / WhatsApp</label>
+            <input type="tel" id="cPhone" placeholder="Ex: 05XXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label>Lieu de Livraison (Ville, Quartier, Carrefour)</label>
+            <input type="text" id="cLoc" placeholder="Ex: Abidjan, Cocody St Jean" required>
+        </div>
+        <div class="form-group">
+            <label>Date et Heure de livraison souhaitées</label>
+            <input type="text" id="cDate" placeholder="Ex: Demain entre 12h et 15h">
+        </div>
+
+        <button onclick="confirmOrderWhatsApp()" class="btn-whatsapp-final">
+            <i data-lucide="truck"></i> Confirmer sur mon WhatsApp
+        </button>
+    </div>
+</div>
 
 <script>
     const myWhatsApp = "2250544997627";
-    const showcase = document.getElementById('productShowcase');
-    const form = document.getElementById('productForm');
+    let products = JSON.parse(localStorage.getItem('requinmall_store_products')) || [];
+    let currentSelectedProduct = null;
+    let base64Media = "";
 
-    // Catalogue par défaut (Le meilleur des meilleurs)
-    const defaultProducts = [
-        { id: 101, name: "Parfum Moléculaire Séduction 24h (Mixte)", price: "35 000 FCFA", type: "image" },
-        { id: 102, name: "Mini Machine à Laver & Essorage (Linge + Chaussures)", price: "55 000 FCFA", type: "video" },
-        { id: 103, name: "Pack Luxe : Montre Squelette + Chaîne Or 18k", price: "125 000 FCFA", type: "image" },
-        { id: 104, name: "Micro Cravate Sans Fil Pro (Streaming & Direct)", price: "40 000 FCFA", type: "video" },
-        { id: 105, name: "Tableau Blanc Interactif Tactile 4K Éducation & Pro", price: "890 000 FCFA", type: "image" }
-    ];
-
-    // Charger les produits sauvegardés ou utiliser la liste par défaut
-    let products = JSON.parse(localStorage.getItem('requinmall_products')) || defaultProducts;
+    // Gérer la recherche de fichiers dans l'appareil
+    document.getElementById('pFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            document.getElementById('fileStatus').innerText = "📁 Fichier sélectionné : " + file.name;
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                base64Media = reader.result; // Conversion sécurisée pour le stockage permanent
+            }
+            reader.readAsDataURL(file);
+        }
+    });
 
     function renderProducts() {
+        const showcase = document.getElementById('productShowcase');
         showcase.innerHTML = "";
+        
         products.forEach((prod, index) => {
             const card = document.createElement('div');
             card.className = 'product-card';
-            
-            // Le produit en index 0 (le plus récent) reçoit automatiquement le badge NOUVEAU
             const badge = index === 0 ? '<div class="badge-new">🔥 NOUVEAU</div>' : '';
+            
+            // Gestion de l'affichage Image ou Vidéo
+            let mediaTag = `<i data-lucide="box" style="width:40px; height:40px; color:#4c5b75;"></i>`;
+            if (prod.media) {
+                if (prod.media.startsWith("data:video")) {
+                    mediaTag = `<video src="${prod.media}" autoplay loop muted></video>`;
+                } else {
+                    mediaTag = `<img src="${prod.media}" alt="${prod.name}">`;
+                }
+            }
 
             card.innerHTML = `
                 ${badge}
-                <div class="media-placeholder">
-                    <i data-lucide="${prod.type === 'video' ? 'video' : 'image'}" style="width: 32px; height: 32px;"></i>
-                </div>
+                <div class="media-container">${mediaTag}</div>
                 <div>
                     <div class="product-title">${prod.name}</div>
+                    <div class="stars">⭐⭐⭐⭐⭐ (Avis vérifiés)</div>
                     <div class="product-price">${prod.price}</div>
-                    <div class="cod-mention"><i data-lucide="check-circle" style="width:14px;"></i> Paiement à la Livraison</div>
+                    <div class="stock-status">🟢 En Stock (Disponible immédiatement)</div>
                 </div>
-                
-                <div class="delivery-inputs">
-                    <label>Votre Nom & Prénom :</label>
-                    <input type="text" id="name-${prod.id}" placeholder="Ex: Jean Marc" required>
-                    <label>Votre Numéro WhatsApp :</label>
-                    <input type="tel" id="phone-${prod.id}" placeholder="Ex: 05XXXXXXXX" required>
-                    <label>Lieu de Livraison (Ville/Quartier) :</label>
-                    <input type="text" id="loc-${prod.id}" placeholder="Ex: Abidjan, Cocody" required>
-                    <label>Date et Heure souhaitées :</label>
-                    <input type="text" id="date-${prod.id}" placeholder="Ex: Demain à partir de 14h">
-                </div>
-
-                <button onclick="sendOrder(${prod.id}, '${prod.name}', '${prod.price}')" class="btn-whatsapp">
-                    <i data-lucide="truck"></i> Confirmer ma commande
+                <button onclick="openCheckout(${index})" class="btn-buy">
+                    <i data-lucide="shopping-cart"></i> Acheter maintenant
                 </button>
             `;
             showcase.appendChild(card);
         });
+        document.getElementById('cartCount').innerText = products.length;
         lucide.createIcons();
     }
 
-    window.sendOrder = function(id, name, price) {
-        const clientName = document.getElementById(`name-${id}`).value;
-        const phone = document.getElementById(`phone-${id}`).value;
-        const location = document.getElementById(`loc-${id}`).value;
-        const date = document.getElementById(`date-${id}`).value || "Dès que possible";
+    // Gestion du Formulaire Surgissant (Modal)
+    window.openCheckout = function(index) {
+        currentSelectedProduct = products[index];
+        document.getElementById('orderModal').classList.add('active');
+    }
 
-        if (!clientName || !phone || !location) {
-            alert("⚠️ Veuillez remplir votre Nom, Numéro et Lieu de livraison avant de valider.");
+    window.closeCheckout = function() {
+        document.getElementById('orderModal').classList.remove('active');
+    }
+
+    // Traitement de la commande et envoi du reçu WhatsApp
+    window.confirmOrderWhatsApp = function() {
+        const name = document.getElementById('cName').value;
+        const phone = document.getElementById('cPhone').value;
+        const loc = document.getElementById('cLoc').value;
+        const date = document.getElementById('cDate').value || "Dès que possible";
+
+        if (!name || !phone || !loc) {
+            alert("⚠️ Erreur : Veuillez remplir le nom, le numéro et le lieu pour votre livraison.");
             return;
         }
 
-        const text = `Bonjour Requinmall !\n\nJe valide ma commande avec *Paiement à la Livraison* :\n\n📦 *Produit :* ${name}\n💰 *Prix :* ${price}\n\n*📋 Détails du Client :*\n👤 *Nom :* ${clientName}\n📞 *WhatsApp :* ${phone}\n📍 *Lieu :* ${location}\n📅 *Date demandée :* ${date}\n\nMerci de me confirmer l'envoi du livreur !`;
-        
-        alert(`📝 REÇU GENERÉ AUTOMATIQUEMENT\n----------------------------------\nClient : ${clientName}\nProduit : ${name}\nTotal : ${price}\nStatut : 💵 À PAYER À LA LIVRAISON\n\nCliquez sur OK pour envoyer les détails sur notre WhatsApp.`);
-        
+        const text = `Bonjour Requinmall !\n\nJe passe commande avec *Paiement à la Livraison* :\n\n📦 *Produit :* ${currentSelectedProduct.name}\n💰 *Prix :* ${currentSelectedProduct.price}\n\n*📋 Infos Client & Livraison :*\n👤 *Nom :* ${name}\n📞 *WhatsApp :* ${phone}\n📍 *Lieu :* ${loc}\n📅 *Créneau demandé :* ${date}\n\nMerci de me valider la commande.`;
+
+        alert(`📝 REÇU CLIENT GÉNÉRÉ !\n----------------------------------\nBoutique : REQUINMALL\nClient : ${name}\nProduit : ${currentSelectedProduct.name}\nTotal : ${currentSelectedProduct.price}\nPaiement : 💵 À LA LIVRAISON\n\nVotre reçu a bien associé votre numéro (${phone}). Cliquez sur OK pour ouvrir WhatsApp.`);
+
         window.open(`https://wa.me/${myWhatsApp}?text=${encodeURIComponent(text)}`, '_blank');
+        closeCheckout();
     }
 
-    // Gestion du formulaire et de l'enregistrement permanent
-    form.addEventListener('submit', (e) => {
+    // Formulaire d'ajout de produit
+    document.getElementById('productForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const newProd = {
+        
+        const newProduct = {
             id: Date.now(),
             name: document.getElementById('pName').value,
             price: document.getElementById('pPrice').value,
-            type: document.getElementById('pType').value
+            media: base64Media,
+            type: base64Media.startsWith("data:video") ? "video" : "image"
         };
-        
-        // Ajout en première position
-        products.unshift(newProd);
-        
-        // Sauvegarde définitive dans la mémoire du navigateur
-        localStorage.setItem('requinmall_products', JSON.stringify(products));
+
+        products.unshift(newProduct);
+        localStorage.setItem('requinmall_store_products', JSON.stringify(products));
         
         renderProducts();
-        form.reset();
+        document.getElementById('productForm').reset();
+        document.getElementById('fileStatus').innerText = "Cliquez pour chercher dans votre appareil";
+        base64Media = "";
     });
 
-    // Chargement initial
     renderProducts();
 </script>
 </body>
